@@ -1,0 +1,284 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="manage.master.cs" Inherits="customer_scheme_manage" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="VKC EVENTS" name="description" />
+    <meta content="VKC EVENTS" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/icon.png">
+
+    <link href="plugins/select2/select2.min.css" rel="stylesheet" type="text/css" />
+    <!-- App css -->
+    <link href="plugins/datatables/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/datatables/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <!-- Responsive datatable examples -->
+    <link href="plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- App css -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/metisMenu.min.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="assets/datepicker/jquery-ui.css">
+    <style>
+        .mobview {
+            display: none;
+        }
+
+        .deskview {
+            display: block;
+        }
+
+        @media (max-width: 1024px) {
+            .mobview {
+                display: block;
+            }
+
+            .deskview {
+                display: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/validationEngine.jquery.css" type="text/css" />
+
+    <script src="assets/js/jquery-1.8.2.min.js" type="text/javascript">
+    </script>
+    <script type='text/javascript'>
+        var $jq = jQuery.noConflict();
+    </script>
+    <script src="assets/js/jquery.validationEngine-en.js" type="text/javascript" charset="utf-8">
+    </script>
+    <script src="assets/js/jquery.validationEngine.js" type="text/javascript" charset="utf-8">
+    </script>
+    <script type="text/javascript">
+        $jq(document).ready(function () {
+            $jq("#form1").validationEngine();
+            $jq("#aspnetForm").validationEngine();
+        });
+    </script>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server" style="width: 100%;">
+        <div>
+            <!-- Left Sidenav -->
+            <div class="left-sidenav">
+                <!-- LOGO -->
+                <div class="brand">
+                    <a href="dashboard.aspx" class="logo">
+                        <span>
+                            <img src="assets/images/logo1.png" alt="logo-small" class="logo-sm">
+                        </span>
+
+                    </a>
+                </div>
+                <!--end logo-->
+                <div class="menu-content h-100" data-simplebar>
+                    <ul class="metismenu left-sidenav-menu">
+                        <li class="menu-label mt-0">Main</li>
+                       <asp:Literal ID="ltlSideMenu" runat="server"></asp:Literal>
+
+
+
+                        <hr class="hr-dashed hr-menu">
+                    </ul>
+
+                </div>
+            </div>
+            <!-- end left-sidenav-->
+            <div class="page-wrapper">
+                <!-- Top Bar Start -->
+                <div class="topbar">
+                    <!-- Navbar -->
+                    <nav class="navbar-custom">
+                        <ul class="list-unstyled topbar-nav float-end mb-0">
+
+
+                            <%-- <li class="dropdown notification-list">
+                            <a class="nav-link dropdown-toggle arrow-none waves-light waves-effect" data-bs-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="false" aria-expanded="false">
+                                <i data-feather="bell" class="align-self-center topbar-icon"></i>
+                                <span class="badge bg-danger rounded-pill noti-icon-badge">1</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end dropdown-lg pt-0">
+                            
+                                <h6 class="dropdown-item-text font-15 m-0 py-3 border-bottom d-flex justify-content-between align-items-center">
+                                    Notifications <span class="badge bg-primary rounded-pill">1</span>
+                                </h6> 
+                                <div class="notification-menu" data-simplebar>
+                                    
+                                    <a href="#" class="dropdown-item py-3">
+                                        <small class="float-end text-muted ps-2">2 min ago</small>
+                                        <div class="media">
+                                            <div class="avatar-md bg-soft-primary">
+                                                <i data-feather="shopping-cart" class="align-self-center icon-xs"></i>
+                                            </div>
+                                            <div class="media-body align-self-center ms-2 text-truncate">
+                                                <h6 class="my-0 fw-normal text-dark">Pending order</h6>
+                                                <small class="text-muted mb-0">You have 10 pending orders.</small>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                              
+                                <a href="javascript:void(0);" class="dropdown-item text-center text-primary">
+                                    View all <i class="fi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </li>--%>
+
+                            <li class="dropdown">
+                                <a class="nav-link dropdown-toggle waves-effect waves-light nav-user" data-bs-toggle="dropdown" href="#" role="button"
+                                    aria-haspopup="false" aria-expanded="false">
+                                    <span class="ms-1 nav-user-name hidden-sm">Administrator</span>
+                                    <img src="assets/images/users/user-5.png" alt="profile-user" class="rounded-circle thumb-xs" />
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <%--  <a class="dropdown-item" href="#"><i data-feather="user" class="align-self-center icon-xs icon-dual me-1"></i> Profile</a>
+                                <a class="dropdown-item" href="#"><i data-feather="settings" class="align-self-center icon-xs icon-dual me-1"></i> Settings</a>--%>
+                                    <div class="dropdown-divider mb-0"></div>
+                                    <a class="dropdown-item" href="logout.aspx"><i data-feather="power" class="align-self-center icon-xs icon-dual me-1"></i>Logout</a>
+                                </div>
+                            </li>
+                        </ul>
+                        <!--end topbar-nav-->
+
+                        <ul class="list-unstyled topbar-nav mb-0">
+                            <li>
+                                <button class="nav-link button-menu-mobile">
+                                    <i data-feather="menu" class="align-self-center topbar-icon"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <a href="index.html" class="logo">
+                                    <span>
+                                        <img src="assets/images/logo1.png" style="max-width: 70px;" alt="logo-small" class="logo-sm mobview">
+                                    </span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </nav>
+                    <!-- end navbar-->
+                </div>
+                <!-- Top Bar End -->
+
+                <!-- Page Content-->
+                <div class="page-content">
+                    <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                    <footer class="footer text-center text-sm-start">
+                        <span class="text-muted d-sm-inline-block float-end d-none">&copy;
+                            <script>
+                                document.write(new Date().getFullYear())
+                            </script>
+                            &nbsp;VKC Group . All rights reserved.</span>
+                    </footer>
+                    <!--end footer-->
+                </div>
+                <!-- end page content -->
+            </div>
+            <!-- end page-wrapper -->
+
+
+
+
+            <script src="assets/js/jquery.min.js"></script>
+            <script src="assets/js/ASPSnippets_Pager.min.js"></script>
+            <script src="assets/js/bootstrap.bundle.min.js"></script>
+            <script src="assets/js/metismenu.min.js"></script>
+            <script src="assets/js/waves.js"></script>
+            <script src="assets/js/feather.min.js"></script>
+            <script src="assets/js/simplebar.min.js"></script>
+            <script src="assets/js/moment.js"></script>
+            <script src="plugins/daterangepicker/daterangepicker.js"></script>
+
+            <!-- Required datatable js -->
+            <script src="plugins/datatables/jquery.dataTables.min.js"></script>
+            <script src="plugins/datatables/dataTables.bootstrap5.min.js"></script>
+
+            <!-- Buttons examples -->
+            <script src="plugins/datatables/dataTables.buttons.min.js"></script>
+            <script src="plugins/datatables/buttons.bootstrap5.min.js"></script>
+            <script src="plugins/datatables/jszip.min.js"></script>
+            <script src="plugins/datatables/pdfmake.min.js"></script>
+            <script src="plugins/datatables/vfs_fonts.js"></script>
+            <script src="plugins/datatables/buttons.html5.min.js"></script>
+            <script src="plugins/datatables/buttons.print.min.js"></script>
+            <script src="plugins/datatables/buttons.colVis.min.js"></script>
+            <!-- Responsive examples -->
+
+            <script src="plugins/select2/select2.min.js"></script>
+
+            <script src="assets/pages/jquery.forms-advanced.js"></script>
+
+            <script src="plugins/apex-charts/apexcharts.min.js"></script>
+            <script src="plugins/datatables/dataTables.responsive.min.js"></script>
+            <script src="plugins/datatables/responsive.bootstrap4.min.js"></script>
+            <script src="assets/pages/jquery.datatable.init.js"></script>
+            <script src="plugins/tippy/tippy.all.min.js"></script>
+
+            <script src="plugins/timepicker/bootstrap-material-datetimepicker.js"></script>
+
+            <!-- Chart JS -->
+          <%--  <script src="plugins/chartjs/chart.min.js"></script>
+            <script src="assets/pages/jquery.chartjs.init.js"></script>--%>
+
+
+            <!-- App js -->
+            <script src="assets/js/app.js"></script>
+            <script>
+
+                tippy('.tippy-btn');
+                tippy('#myElement', {
+                    html: document.querySelector('#feature__html'), // DIRECT ELEMENT option
+                    arrow: true,
+                    animation: 'fade'
+                });
+            </script>
+
+            <script src="assets/datepicker/jquery-ui.min.js"></script>
+            <script>
+                $(".datepicker1").datepicker({
+                    minDate: 0,
+                    dateFormat: 'dd/mm/yy',
+                    changeYear: true,
+                    yearRange: "2020:2080"
+                });
+                $(".datepicker2").datepicker({
+                    dateFormat: 'dd/mm/yy',
+                    changeYear: true,
+                    yearRange: "2020:2080"
+                });
+                $(".datepicker3").datepicker({
+                    dateFormat: 'd M yy',
+                    changeYear: true,
+                    yearRange: "2020:2080"
+                });
+            </script>
+
+            <script type="text/javascript">
+
+                $(document).ready(function () {
+
+                    window.setTimeout(function () {
+                        $(".alert").fadeTo(1000, 0).slideUp(1000, function () {
+                            $(this).remove();
+                        });
+                    }, 5000);
+
+                });
+            </script>
+        </div>
+    </form>
+</body>
+</html>

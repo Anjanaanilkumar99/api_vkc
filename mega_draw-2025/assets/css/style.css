@@ -1,0 +1,135 @@
+[data-layout="horizontal"] .topbar .brand .logo .logo-sm {
+    height: 40px;
+}
+[data-layout="horizontal"] .topbar .brand {
+    text-align: left;
+    height: 52px;
+    width: 360px;
+    background-color: #fff;
+    padding-left: 17px;
+}
+
+@media (max-width: 1024px){ 
+.topbar .brand {
+    width: auto !important;
+ 
+}
+
+}
+
+.cart_icon {
+    font-size: 22px;
+    position: relative;
+    top: 5px;
+}
+.ttext {
+    font-size:17px; position: relative;
+    top: 4px;
+}
+.dastone-profile .dastone-profile-main {flex-direction: column;}
+.dastone-profile .dastone-profile-main .dastone-profile-main-pic { margin-right: 0;}
+
+
+                                         .product_card {
+                                             position: relative;
+                                             transition: ease-in 0.5s;
+                                            transform: scale(1);
+                                         }
+                                        .product_card:hover {
+                                            transition: ease-in 0.5s;
+                                            transform: scale(1.05);
+                                            -webkit-box-shadow: 5px 5px 21px 0 rgb(0 0 0 / 11%);
+    -moz-box-shadow: 5px 5px 21px 0 rgba(0,0,0,.11);
+    box-shadow: 5px 5px 21px 0 rgb(0 0 0 / 11%);
+                                        }
+
+                                        .size_part {
+                                            display: grid;
+                                            grid-template-columns: repeat(4 , 1fr);
+                                            align-items: center;
+                                            border-bottom: 1px solid #eee;
+                                            padding:5px 0 7px 0;
+                                            
+                                        }
+
+                                        .price_c1 {  
+                                            
+                                                background-color: #caf0ff;
+                                                text-align: center;
+                                                color: #1885b1;
+                                                border-radius: 2px;
+                                                margin: 0 4px;
+                                                padding: 6px 5px;
+
+                                        }
+                                        .size_pr{
+                                            text-align: center;
+                                            background: #ffffff;
+                                            margin-right: 11px;
+                                            color: #847979;
+                                            border-radius: 2px;
+                                            border: 1px solid #eee;
+                                            padding: 6px 5px;
+                                        }
+
+
+                                        .badge.badge-outline-light {
+border: none;
+color: #ff5722;
+/* background: #eee; */
+font-size: 16px !important;
+}
+
+
+.owl-nav button{ background: #ec1d25 !important;
+    width: 40px;
+    height: 40px; top: 22% !important;
+    color: #fff !important; position:  absolute; top: 0;}
+    .owl-nav .owl-next{ right: 0; }
+
+    .size_ul{    margin-bottom: 0;padding-left:0px;}
+.size_ul li{
+    display: inline-block;
+    /*width: 255px;*/
+
+}
+.size_ul li .size_part {
+    border-bottom: 0;
+}
+.price {
+    font-size: 17px;
+}
+.block__success {
+     padding: 100px 50px;
+    max-width: 500px;
+    margin: 4% auto;
+    text-align: center;
+    border: 1px solid #eee;
+    border-radius: 10px;
+}
+
+.block__success h2 {
+    color: #4caf50;
+    font-size: 30px;
+}
+.table_height {
+    height: 400px;
+    overflow: auto;
+}
+.package{display:inline-block;padding:5px 10px;border:1px solid #c7c7c7;background-color:#f2f2f2;}
+.package.selected{background-color:#b7b7b7;}
+@media (max-width: 1024px) {
+
+    .table-responsive.shopping-cart {overflow-x: scroll;}
+    .table-responsive.shopping-cart table {width: 700px;}
+}
+
+
+
+
+
+
+
+
+
+

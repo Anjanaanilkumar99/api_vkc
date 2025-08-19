@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- style -->
+    <link rel="stylesheet" href="animate/animate.css">
+    <link rel="stylesheet" href="jquery-ui.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <!-- font -->
+
+
+</head>
+<body>
+    <style>
+        .toggler { width: 500px; height: 200px; }
+  #button { padding: .5em 1em; text-decoration: none; }
+  #effect { width: 240px; height: 170px; padding: 0.4em; position: relative; }
+  #effect h3 { margin: 0; padding: 0.4em; text-align: center; }
+  
+    </style>
+
+
+     <div class="wrap_right">
+         <div class="price">Flowers Top Singer 2 - 5 Families</div>
+   <div class="count_lp_outer">
+    <div class="count_lp"> 10/25</div>
+</div>
+      </div>
+      
+    <!--<div id="start-btn" onclick="finish();"> <span>Play</span> </div>
+    <audio  id="carteSoudCtrl2">
+        <source src="countermusic.mp3" type="audio/mpeg">
+    </audio>-->
+                  <div class="vk-pride-logo"> <img src="logo.png" alt=""></div> 
+    <div class="inner" >
+        <div class="loader">
+           <span class="num1 text_flip">K</span><span class="num1 text_flip">L</span><span class="count text_flip">805388</span><span class="num1 text_flip">1</span>
+            <!--KL/<span class="count">1000089</span>11
+            KL/<span class="count">1000089</span>11
+            KL/<span class="count">1000089</span>11
+            KL/<span class="count">1000089</span>11
+            KL/<span class="count">1000089</span>11
+            KL/<span class="count">1000089</span>11
+            KL/<span class="count">1000089</span>11-->
+        </div>
+    </div>
+
+    <div class="counter_wraper">
+
+        <div class="lot_outer">
+        <div class="lot_div  wow fadeInUp animate" ata-wow-duration="4s" data-wow-delay=".8s">
+            <div class="text">Enter last Number </div>
+            <div> <input type="text" name="" id=""> </div>
+            
+        </div>
+
+
+    </div>
+    <div style="text-align: center;">
+      <div class="error">  sorry there is no such coupon exist in this combination, try again</div>
+</div>
+    <div style="margin-top: 3em; text-align: center;" >
+        <div class=" wow fadeInDown animate" ata-wow-duration="4s" data-wow-delay=".8s">
+            <a id="btn_submit" class="btn_find" href="javascript:__doPostBack('btn_submit','')"><img src="button.png" alt=""></a>
+        </div>
+    
+             
+        </div>
+        <!-- end -------------------------------------->
+
+
+<!-- <div class="count_panel-pop" style="display: none;">
+
+        
+ 
+    <div style="margin-top: 3em; text-align: center; " >
+        <a id="btn_submit" class="btn_find" href="javascript:__doPostBack('btn_submit','')"><img src="button-next.png" alt=""></a>
+        
+
+         
+    </div>
+</div> -->
+
+
+</div>
+ 
+   
+  <div id="dialog" class="success_dialog" >
+            <!-- <div> <img src="text_congtz.png" alt=""></div> -->
+                <div class="text2">You are Winner</div>
+                <div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </div>
+  </div>
+   
+  <button id="opener">Open Dialog</button>
+
+
+</body>
+
+
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<script type="text/javascript" src="animate/wow.js"></script>
+<script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('.count').each(function () {
+            $(this).prop('Counter', 1000000).animate({
+                Counter: $(this).text()
+            }, {
+                duration: 10000,
+                easing: 'swing',
+                step: function (now) {
+                    var chars = $.trim(Math.ceil(now)).split("");
+                    chars = '<span class="num">' + chars.join('</span><span class="num">') + '</span>';
+                    $(this).html(chars);
+                    //alert(chars);
+                }
+            });
+        });
+        setTimeout(function () {
+            finish();
+        }, 10010);
+    });
+
+    function finish() {
+        alert("Finished");
+        //$('#carteSoudCtrl2')[0].play();
+        //$('#carteSoudCtrl2')[0].volume = 0.1;
+    }
+
+    new WOW().init();
+
+ 
+
+</script>
+
+ 
+<script>
+    $( function() {
+      $( "#dialog" ).dialog({
+        autoOpen: false,
+        width:500,
+        height: 320,
+        show: {
+          effect: "scale",
+          duration: 500,
+          
+        },
+        hide: {
+          effect: "hide",
+          duration: 1000
+        }
+      });
+   
+      $( "#opener" ).on( "click", function() {
+        $( "#dialog" ).dialog( "open" );
+      });
+    } );
+    </script>
+
+
+
+
+
+
+
+</html>

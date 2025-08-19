@@ -1,0 +1,218 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="blank.master.cs" Inherits="new_design_dashboard" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>VKC Parivar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="" name="description" />
+    <meta content="" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- jvectormap -->
+    <!-- Plugins css -->
+    <link href="plugins/select2/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/huebee/huebee.min.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/timepicker/bootstrap-material-datetimepicker.css" rel="stylesheet">
+    <link href="plugins/bootstrap-touchspin/css/jquery.bootstrap-touchspin.min.css" rel="stylesheet" />
+
+    <!-- DataTables -->
+    <link href="plugins/datatables/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/datatables/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <!-- Responsive datatable examples -->
+    <link href="plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="plugins/lightbox/magnific-popup.css" rel="stylesheet" type="text/css" />
+
+    <!-- App css -->
+    <link href="new-design/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="new-design/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="new-design/assets/css/metisMenu.min.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css" />
+    <link href="new-design/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/owl-casousels/owl.carousel.css" rel="stylesheet" type="text/css" />
+    <link href="new-design/assets/css/git_style.css" rel="stylesheet" type="text/css" />
+    <style>
+        .left-sidenav .brand .logo .logo-lg {
+            height: 55px;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server" style="width: 100%;">
+        <div>
+            <!-- Left Sidenav -->
+            <div class="left-sidenav">
+                <!-- LOGO -->
+                <div class="brand">
+                    <a href="subadmin_dashboard.aspx" class="logo">
+ 
+                        <span>
+                        <img src="new-design/assets/images/vkc-parivar-logo.png" alt="logo-large" class="logo-lg logo-light">
+                        <img src="new-design/assets/images/vkc-parivar-logo.png" alt="logo-large" class="logo-lg logo-dark">
+                    </span>
+                    </a>
+                </div>
+                <!--end logo-->
+                <div class="menu-content h-100" data-simplebar>
+                    <ul class="metismenu left-sidenav-menu">
+                        <li class="menu-label mt-0">Main</li>
+                       <asp:Literal ID="ltlSideMenu" runat="server"></asp:Literal>
+                         <li id="dashboard" runat="server"><a href="#"> <i data-feather="home" class="align-self-center menu-icon"></i><span>Home</span><span class="menu-arrow"> </span></a></li>
+
+
+                        
+                        
+                        <hr class="hr-dashed hr-menu">
+                    </ul>
+
+                </div>
+            </div>
+            <!-- end left-sidenav-->
+            <div class="page-wrapper">
+                <!-- Top Bar Start -->
+                <div class="topbar">
+                    <!-- Navbar -->
+                    <nav class="navbar-custom">
+                       
+                    </nav>
+                    <!-- end navbar-->
+                </div>
+                <!-- Top Bar End -->
+
+                <!-- Page Content-->
+                <div class="page-content">
+                    <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                    <footer class="footer text-center text-sm-start">
+                        <span class="text-muted d-sm-inline-block float-end d-none">&copy;
+                            <script>
+                                document.write(new Date().getFullYear())
+                            </script>
+                            &nbsp;VKC Parivar . All rights reserved.</span>
+                    </footer>
+                    <!--end footer-->
+                </div>
+                <!-- end page content -->
+            </div>
+            <!-- end page-wrapper -->
+
+
+        </div>
+    </form>
+
+    <!-- jQuery  -->
+    <script src="new-design/assets/js/jquery.min.js"></script>
+    <script src="new-design/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="new-design/assets/js/metismenu.min.js"></script>
+    <script src="new-design/assets/js/waves.js"></script>
+    <script src="new-design/assets/js/feather.min.js"></script>
+    <script src="new-design/assets/js/simplebar.min.js"></script>
+    <script src="new-design/assets/js/moment.js"></script>
+    <script src="plugins/daterangepicker/daterangepicker.js"></script>
+
+    <script src="plugins/apex-charts/apexcharts.min.js"></script>
+    <script src="plugins/jvectormap/jquery-jvectormap-2.0.2.min.js"></script>
+    <script src="plugins/jvectormap/jquery-jvectormap-us-aea-en.js"></script>
+    <script src="new-design/assets/pages/jquery.analytics_dashboard.init.js"></script>
+
+
+    <!-- Required datatable js -->
+    <script src="plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="plugins/datatables/dataTables.bootstrap5.min.js"></script>
+
+    <!-- Plugins js -->
+
+    <script src="plugins/select2/select2.min.js"></script>
+    <script src="plugins/huebee/huebee.pkgd.min.js"></script>
+    <script src="plugins/timepicker/bootstrap-material-datetimepicker.js"></script>
+    <script src="plugins/bootstrap-maxlength/bootstrap-maxlength.min.js"></script>
+    <script src="plugins/bootstrap-touchspin/js/jquery.bootstrap-touchspin.min.js"></script>
+
+    <script src="new-design/assets/pages/jquery.forms-advanced.js"></script>
+
+    <script src="plugins/datatables/dataTables.buttons.min.js"></script>
+            <script src="plugins/datatables/buttons.bootstrap5.min.js"></script>
+            <script src="plugins/datatables/jszip.min.js"></script>
+            <script src="plugins/datatables/pdfmake.min.js"></script>
+            <script src="plugins/datatables/vfs_fonts.js"></script>
+            <script src="plugins/datatables/buttons.html5.min.js"></script>
+            <script src="plugins/datatables/buttons.print.min.js"></script>
+            <script src="plugins/datatables/buttons.colVis.min.js"></script>
+
+    <script src="plugins/datatables/dataTables.responsive.min.js"></script>
+    <script src="plugins/datatables/responsive.bootstrap4.min.js"></script>
+    <script src="new-design/assets/pages/jquery.datatable.init.js"></script>
+    <!-- Rating css -->
+        <link rel="stylesheet" href="../plugins/rating/themes/rating.css">
+    
+    <script src="plugins/rating/jquery.barrating.min.js"></script>
+        <script src="new-design/assets/pages/jquery.rating.init.js"></script> 
+
+     <script src="plugins/lightbox/jquery.magnific-popup.js"></script>
+        <script src="new-design/assets/pages/jquery.lightbox.init.js"></script>
+
+
+    <!-- App js -->
+    <script src="new-design/assets/js/app.js"></script>
+    <script src="plugins/owl-casousels/owl.carousel.js"></script>
+
+    <script>
+        $('#new_launch').owlCarousel({
+            loop: true,
+            margin: 10,
+            nav: true,
+            autoplay: true,
+            autoplayTimeout: 3000,
+            navText: ["<i class='fa fa-angle-left'></i>", "<i class='fa fa-angle-right'></i>"],
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 3
+                },
+                1000: {
+                    items: 5
+                }
+            }
+        });
+
+        $('#brands').owlCarousel({
+            loop: true,
+            margin: 10,
+            nav: true,
+            autoplay: true,
+            autoplayTimeout: 3000,
+            navText: ["<i class='fa fa-angle-left'></i>", "<i class='fa fa-angle-right'></i>"],
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 3
+                },
+                1000: {
+                    items: 6
+                }
+            }
+        });
+
+
+
+
+
+    </script>
+
+    <%--<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>--%>
+          <script src="sales_admin/assets/js/ASPSnippets_Pager.min.js"></script>
+</body>
+</html>
